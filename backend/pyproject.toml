@@ -1,0 +1,23 @@
+[project]
+name = "chat-rag-backend"
+version = "0.1.0"
+description = "Backend del mini chat RAG: FastAPI + LangGraph + Ollama + Supabase"
+readme = "README.md"
+authors = [
+    { name = "KZ211", email = "alexis.jares12@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "langchain>=1.7.0",
+    "langchain-core>=1.9.5",
+    "langchain-ollama>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.3.4",
+    "python-dotenv>=1.2.4",
+    "supabase>=2.34.3",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.uv]
+package = false

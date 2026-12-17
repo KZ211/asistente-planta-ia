@@ -1,0 +1,17 @@
+{
+  // Solo para validar que los archivos React de referencia tengan tipos correctos.
+  // No se usan en la app (la app es 100% Vue).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "types": []
+  },
+  "include": ["src/**/*.react.ts", "src/**/*.react.tsx", "src/types.ts"]
+}

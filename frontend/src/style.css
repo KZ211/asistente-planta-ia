@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: false;
+}
+
+/* Tema propio: tono industrial (pizarra + verde azulado), claro y legible en planta. */
+@plugin 'daisyui/theme' {
+  name: 'planta';
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(99% 0.003 247);
+  --color-base-200: oklch(95.5% 0.006 247);
+  --color-base-300: oklch(90% 0.01 247);
+  --color-base-content: oklch(24% 0.03 257);
+  --color-primary: oklch(51% 0.09 186);
+  --color-primary-content: oklch(98% 0.01 186);
+  --color-secondary: oklch(45% 0.03 257);
+  --color-secondary-content: oklch(98% 0 0);
+  --color-accent: oklch(72% 0.15 70);
+  --color-accent-content: oklch(22% 0.04 70);
+  --color-neutral: oklch(28% 0.03 257);
+  --color-neutral-content: oklch(97% 0 0);
+  --color-info: oklch(62% 0.13 240);
+  --color-info-content: oklch(98% 0 0);
+  --color-success: oklch(62% 0.15 150);
+  --color-success-content: oklch(98% 0 0);
+  --color-warning: oklch(76% 0.15 75);
+  --color-warning-content: oklch(22% 0.04 75);
+  --color-error: oklch(58% 0.2 25);
+  --color-error-content: oklch(98% 0 0);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+}
+
+html,
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
