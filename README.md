@@ -1,12 +1,37 @@
-# Asistente de Planta — mini chat RAG
+# Asistente de Planta — mini chat RAG con IA local
 
-Chat en **Vue 3 + Pinia** que consulta manuales técnicos industriales mediante un **agente LangGraph**
-con modelo local en **Ollama** y búsqueda vectorial en **Supabase (pgvector)**.
+Asistente para técnicos de planta: le preguntás algo ("¿cada cuánto se calibra el caudalímetro FX-200?")
+y un **agente de IA** busca la respuesta en manuales técnicos, responde citando de qué manual la sacó
+y recuerda la conversación para que puedas repreguntar.
 
-Cada componente Vue tiene al lado un `*.react.tsx` equivalente (solo referencia, no se compila)
-para comparar los dos frameworks. Cheat sheet: [`docs/vue-vs-react.md`](docs/vue-vs-react.md).
-Spec: [`specs/001-mini-chat-rag.md`](specs/001-mini-chat-rag.md).
+**Todo corre local**: el modelo de lenguaje vive en una MacBook 2019 (i7, 16 GB, sin GPU) con Ollama.
+Sin APIs pagas y sin que la documentación salga de la máquina.
 
+## ¿Por qué hice este proyecto?
+Es un proyecto de aprendizaje con tres objetivos:
+
+1. **Aprender Vue 3** viniendo de React y Angular. Cada componente `.vue` tiene al lado su equivalente
+   `*.react.tsx` (solo referencia, no se compila) con comentarios sobre qué cambia y por qué:
+   reactividad mutable vs inmutable, `v-model` vs `useState`, slots vs `children`, Pinia vs Zustand.
+   Resumen en [`docs/vue-vs-react.md`](docs/vue-vs-react.md).
+2. **Practicar LangChain + LangGraph** armando un agente real con *tool calling*, RAG y memoria
+   por conversación, con streaming token a token hasta el navegador.
+3. **Probar IA local en hardware modesto**: elegir modelos chicos (`qwen2.5:3b` + `nomic-embed-text`)
+   que soporten herramientas y respondan bien en español sin agotar la RAM.
+
+Los manuales de `backend/data/` son **ficticios**, escritos para la demo.
+Se trabajó con Spec Driven Development: [`specs/001-mini-chat-rag.md`](specs/001-mini-chat-rag.md).
+
+## Stack
+| Capa | Tecnología |
+|---|---|
+| Frontend | Vue 3 (`<script setup>`) + TypeScript + Pinia + Tailwind 4 + DaisyUI 5 + Vite |
+| Backend | Python 3.12 + FastAPI, streaming con Server-Sent Events |
+| Agente | LangGraph (`StateGraph`, `ToolNode`, `MemorySaver`) + LangChain (`ChatOllama`, `@tool`) |
+| Modelos | Ollama: `qwen2.5:3b` (chat) y `nomic-embed-text` (embeddings, 768 dims) |
+| Vectores | Supabase + pgvector, búsqueda por similitud coseno con una función RPC |
+
+## Arquitectura
 ```
 Vue (5173) ──POST /api/chat──► FastAPI (8000) ──► LangGraph agent ──► Ollama qwen2.5:3b
      ▲        (proxy de Vite)        │                 │
@@ -63,8 +88,9 @@ npm run check:react    # type-check de los archivos React de referencia
 | `frontend/src/stores/chat.ts` | Pinia setup store, mutación reactiva token a token |
 | `frontend/src/components/*.vue` | props, emits, slots, v-model, watch, template refs |
 
-## Para producción (si te preguntan "¿qué cambiarías?")
+## Próximos pasos para llevarlo a producción
 - `MemorySaver` → `PostgresSaver` (la memoria sobrevive reinicios y escala a varias instancias).
 - Autenticación + RLS en Supabase; la `service_role` key solo en el servidor.
 - Renderizar markdown sanitizado (DOMPurify) en las respuestas.
 - Evaluaciones del RAG (preguntas con respuesta esperada) y trazas con LangSmith.
+- Umbral de similitud en la búsqueda para no mostrar fuentes poco relevantes.

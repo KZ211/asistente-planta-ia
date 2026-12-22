@@ -1,3 +1,5 @@
 .DS_Store
 .playwright-mcp/
 graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
